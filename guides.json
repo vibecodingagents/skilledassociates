@@ -1,0 +1,236 @@
+{
+  "debt-collection-and-recovery": [
+    "Where to start with overdue payments",
+    "Debt recovery in Bangalore can involve a single overdue bill or a ledger with several months of missed payments. Before contacting a customer, it helps to separate confirmed dues from amounts still under review. That distinction gives both sides a clear starting point.",
+    "An account shows ₹80,000 overdue, but a ₹20,000 transfer has no invoice reference. Matching that payment first could reduce the amount to discuss to ₹60,000.",
+    [
+      "Agreement and original payment terms",
+      "Statement of dues and receipts",
+      "Dates and outcomes of previous reminders"
+    ],
+    "How old can an unpaid account be?",
+    "Start with the due date, later payments and any written acknowledgements. Legal time limits depend on the circumstances. Ask a qualified lawyer promptly if the account is old.",
+    "Can I refer a single unpaid account?",
+    "Call with the approximate balance, type of debt and date of the last payment. We can discuss whether individual follow-up or a broader account review fits your situation.",
+    [
+      1,
+      2
+    ]
+  ],
+  "consumer-debt-collection": [
+    "Following up on unpaid personal accounts",
+    "Consumer debt collection helps a creditor address missed payments with the individual responsible for the account. A clear breakdown of purchases, refunds and charges can resolve confusion before a repayment discussion begins.",
+    "A customer returned a product after the billing date. Comparing the return receipt with the next statement shows whether the refund has already reduced the outstanding balance.",
+    [
+      "Billing terms accepted by the customer",
+      "Statements, returns and adjustments",
+      "Summary of any complaint or dispute"
+    ],
+    "What if the customer does not recognise a charge?",
+    "Identify the transaction date and supporting record. Flag the disputed item for review and avoid treating it as an agreed debt while the facts are unclear.",
+    "Should a relative receive account details?",
+    "Keep the discussion with the verified account holder or an appropriately authorised representative. A shared phone number alone does not establish authority.",
+    [
+      7,
+      0
+    ]
+  ],
+  "commercial-b2b-debt-collection": [
+    "Getting overdue invoices through accounts payable",
+    "For banks financing trade receivables, a delayed invoice can affect a business borrower’s repayment schedule. We help your team distinguish a documentation issue from a buyer dispute and record when funds may become available.",
+    "A buyer accepts nine deliveries but queries the tenth. A supplier can request payment for the accepted deliveries while both teams check the remaining delivery note.",
+    [
+      "Purchase orders and invoice numbers",
+      "Delivery receipts or sign-off emails",
+      "Ageing report and credit notes"
+    ],
+    "What if there is no purchase order?",
+    "A signed quotation, email approval or service acceptance record may help explain the agreement. A lawyer can assess enforceability where the buyer disputes the contract.",
+    "Which updates matter to the bank?",
+    "Record the amount accepted by the buyer, the disputed portion, the expected payment date and any missing evidence. This helps your team assess the borrower’s proposed repayment date.",
+    [
+      3,
+      10
+    ]
+  ],
+  "corporate-recovery": [
+    "Reconciling receivables across companies",
+    "Corporate debt recovery can involve several offices, contracts and finance teams. When a business group uses shared procurement, the party ordering goods may differ from the entity responsible for the invoice. Separating those records makes follow-up more precise.",
+    "Two subsidiaries use the same trading name. Checking the legal names on each contract helps route the outstanding invoices to the correct accounts team.",
+    [
+      "Contracting entities and signed terms",
+      "Entity-wise receivables ledger",
+      "Approval contacts and escalation history"
+    ],
+    "Can balances across subsidiaries be combined?",
+    "Keep a separate record for each entity unless a documented arrangement supports consolidation. Group membership alone does not establish responsibility for another company’s balance.",
+    "Which accounts should we review first?",
+    "Consider due dates, value, disputes and upcoming contractual deadlines together. A smaller account with a time-sensitive issue may need attention first.",
+    [
+      2,
+      9
+    ]
+  ],
+  "loan-recovery": [
+    "Making sense of missed EMIs",
+    "Loan recovery in Bangalore often begins with a gap between a lender’s statement and a borrower’s payment records. For banks, checking those records first helps distinguish a missed EMI from a payment that has yet to be credited.",
+    "Two EMIs of ₹12,000 appear overdue. A receipt shows that the borrower paid ₹8,000 last week. If the lender confirms that payment applies to those instalments, the remaining EMI balance is ₹16,000 before any separate charges.",
+    [
+      "Loan agreement and EMI schedule",
+      "Latest statement and payment receipts",
+      "Previous repayment or settlement offers"
+    ],
+    "What if an EMI was debited but still shows as overdue?",
+    "Check the transaction reference and date with the lender. Ask whether the payment was reversed, credited late or applied to another instalment before arranging a second payment.",
+    "Can a borrower request a revised payment schedule?",
+    "A borrower can propose dates and amounts based on what they can afford. The lender decides whether to approve a change. Ask for the revised schedule and any additional cost in writing.",
+    [
+      5,
+      12
+    ]
+  ],
+  "banking-receivables-management": [
+    "Prioritising overdue banking accounts",
+    "Banking receivables management helps banks decide which accounts need a reminder, a reconciliation check or a discussion about repayment. A portfolio review groups arrears by age while keeping disputes and recent payments visible.",
+    "A loan falls into the next overdue category overnight, but a payment arrived just before the reporting cut-off. A fresh reconciliation can prevent an unnecessary reminder.",
+    [
+      "Portfolio ageing by days past due",
+      "Payment posting and cut-off rules",
+      "Exception handling and reporting requirements"
+    ],
+    "What should a collection report include?",
+    "Useful fields include opening dues, payments applied, outstanding amounts, open queries and the next review date. Agree on reporting definitions before comparing periods.",
+    "How are promises to pay tracked?",
+    "Record the amount and date agreed, then compare them with posted receipts. Keep promises separate from collected funds until the payment is confirmed.",
+    [
+      4,
+      7
+    ]
+  ],
+  "field-recovery": [
+    "When an in-person follow-up makes sense",
+    "Field recovery services in Bangalore may help when a borrower requests a meeting or a payment issue remains unclear after phone discussions. Before planning a visit, establish the purpose, the authority to act and how to protect the account holder’s privacy.",
+    "A borrower says several receipts have been missed. An agreed meeting can help identify the relevant payment dates for the lender to verify without discussing the debt with neighbours.",
+    [
+      "Written authority and scope of the visit",
+      "Verified meeting details and preferences",
+      "Specific questions requiring clarification"
+    ],
+    "Does field recovery include taking property?",
+    "A visit to discuss an account does not grant seizure rights. Enforcement raises separate legal questions that require qualified advice and appropriate authority.",
+    "What if the customer is unavailable?",
+    "Avoid sharing details with bystanders. Record the unsuccessful contact and use an approved channel to arrange a suitable alternative.",
+    [
+      7,
+      8
+    ]
+  ],
+  "tele-calling-for-recovery": [
+    "Planning payment reminder calls",
+    "Debt collection calling works best when the caller knows the reason for contact and the current account status. We help creditors plan telephone follow-ups around verified balances, previous conversations and any agreed payment dates.",
+    "A customer agreed to pay on Friday. Checking the ledger on the next working day helps the caller distinguish a delayed bank posting from a missed commitment.",
+    [
+      "Approved calling instructions",
+      "Current balances and recent receipts",
+      "Contact preferences and unresolved queries"
+    ],
+    "What happens when someone else answers?",
+    "Avoid disclosing the reason for the call or account details. Use an approved verification process before speaking about a debt.",
+    "How can repeated calls be avoided?",
+    "Keep a shared contact history and a next action date. Review recent receipts, complaints and requested callbacks before placing another call.",
+    [
+      1,
+      6
+    ]
+  ],
+  "skip-tracing": [
+    "Reconnecting through verified contact details",
+    "Skip tracing for debt recovery helps authorised creditors review contact records when letters come back or a phone number no longer reaches the account holder. The first question is whether you have a legitimate basis to request updated information.",
+    "A recycled phone number reaches a different person. Flagging the number as invalid helps prevent future calls to that person while the creditor reviews its authorised records.",
+    [
+      "Authority to request a contact review",
+      "Date of the last verified interaction",
+      "Record of returned mail or failed calls"
+    ],
+    "Is skip tracing the same as asset tracing?",
+    "Skip tracing concerns contact information. Asset tracing examines records relating to property or business interests. Each requires a defined purpose and appropriate authority.",
+    "Does a matching name confirm identity?",
+    "No. A name alone is insufficient. Treat a possible match as unverified and keep account information private until identity and authority are established.",
+    [
+      9,
+      7
+    ]
+  ],
+  "asset-tracing": [
+    "Understanding asset ownership records",
+    "Asset tracing for debt recovery helps creditors assess what lawfully available documents establish about ownership. A connection to a business, address or property can raise a useful question, but it cannot by itself establish that an asset is available for recovery.",
+    "Equipment appears on a company’s premises. A lease agreement may show that a separate finance company owns it, changing how the creditor assesses the asset.",
+    [
+      "Purpose and authority for the review",
+      "Relevant entity names and agreements",
+      "Available ownership or security documents"
+    ],
+    "Does identifying an asset establish its value?",
+    "No. Ownership, market value and outstanding security interests are separate questions. A qualified valuer may be needed for an estimate.",
+    "Can a creditor act on a possible match?",
+    "Seek legal advice before taking any enforcement step. A record may be outdated or incomplete, and third parties may have rights over the asset.",
+    [
+      8,
+      10
+    ]
+  ],
+  "legal-and-negotiation-support": [
+    "Preparing a disputed debt for negotiation",
+    "Debt recovery negotiation is easier when both sides can trace each amount to a document. We help creditors organise records for a settlement discussion or a review with their legal adviser, including points where the parties disagree.",
+    "A customer accepts the invoice amount but disputes late fees. Separating the original invoice from the fee calculation allows the parties to discuss payment of the agreed sum first.",
+    [
+      "Signed terms and any amendments",
+      "Dated correspondence and notices",
+      "Breakdown of agreed and disputed sums"
+    ],
+    "Does this service include legal representation?",
+    "The focus is on preparing records and supporting negotiations. Consult a qualified advocate for legal advice, drafting formal notices or representation in court.",
+    "What should a negotiated agreement cover?",
+    "Identify the parties, amounts, payment dates and how outstanding disputes will be handled. Ask your lawyer to review the wording before signing.",
+    [
+      2,
+      11
+    ]
+  ],
+  "debt-settlement-advice": [
+    "Reviewing a one-time settlement proposal",
+    "Before a bank considers a one-time settlement (OTS), its recovery team needs a clear comparison between the confirmed dues and the borrower’s offer. We flag missing receipts, inconsistent dates and conditions that need a decision.",
+    "A borrower proposes two payments against a settlement due at month-end. If the second payment falls after the deadline, the bank needs to decide whether to allow an extension before anyone confirms the terms.",
+    [
+      "Reconciled balance and payment history",
+      "Borrower’s written offer and proposed dates",
+      "Bank approval process and exceptions"
+    ],
+    "Can Skilled Associates approve an OTS?",
+    "No. We prepare the supporting details and communicate the bank’s authorised position. Approval stays with the bank.",
+    "What happens if a settlement payment is missed?",
+    "We compare receipts with the agreed schedule and flag the shortfall to your team. The bank determines the next step under the approved terms.",
+    [
+      12,
+      4
+    ]
+  ],
+  "debt-negotiation-for-waivers": [
+    "Assessing interest and fee waiver requests",
+    "A borrower may ask for a reduction in late fees, overdue interest or other charges. We help bank recovery teams clarify exactly which amount is in question and what the borrower proposes to repay if the bank approves the request.",
+    "A borrower offers to clear the overdue instalments if the bank reduces ₹3,000 in fees by half. The proposal should show the ₹1,500 concession separately from the payment commitment and its due date.",
+    [
+      "Breakdown of outstanding charges",
+      "Reason for the requested concession",
+      "Bank instructions and approval limits"
+    ],
+    "Who authorises a concession?",
+    "Only the bank can approve a waiver. A request under review should never be communicated as an approved reduction.",
+    "How is a partial waiver recorded?",
+    "Record the charge affected, approved reduction, remaining balance and payment conditions. Check that the bank’s statement reflects the authorised amount before following up.",
+    [
+      11,
+      4
+    ]
+  ]
+}

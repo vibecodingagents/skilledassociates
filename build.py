@@ -1,0 +1,126 @@
+from pathlib import Path
+from html import escape
+import json
+
+services = [
+("Debt Collection and Recovery","hand-coins","Recover overdue payments through structured follow-ups and payment discussions.","Start with a timeline of the missed payments. We review the balance, check previous reminders and discuss whether a payment schedule could resolve the account."),
+("Consumer Debt Collection","users","Manage overdue consumer accounts with respectful, individual communication.","We help banks check personal account balances and discuss repayment with the account holder. If a charge is disputed, the first step is to clarify the transaction before pursuing payment."),
+("Commercial / B2B Debt Collection","building-2","Review overdue invoices linked to commercial banking facilities.","Match purchase orders and delivery records to outstanding invoices. We help identify whether a missing approval, a credit note or a disagreement over terms is holding up payment."),
+("Corporate Recovery","briefcase-business","Coordinate recovery across complex corporate accounts and multiple stakeholders.","For accounts with several divisions or signatories, we help reconcile balances by entity, identify the right finance contacts and prioritise outstanding items by age and value."),
+("Loan Recovery","banknote","Review missed instalments and explore practical repayment arrangements.","We compare the loan schedule with payments received, separate overdue amounts from upcoming dues and help borrowers and lenders discuss a realistic plan."),
+("Banking Receivables Management","landmark","Organise overdue banking accounts and prioritise follow-ups by payment status.","We help banking teams group accounts by days overdue, track promises to pay and identify exceptions that need review. Discuss your reporting and authorisation requirements before sharing data."),
+("Field Recovery","map-pin","Arrange authorised in-person follow-ups when remote contact is insufficient.","We discuss whether a visit is appropriate, agree on a permitted time and location and document the outcome. Account details should remain private between authorised parties."),
+("Tele-calling for Recovery","headset","Follow up on missed payments by phone and record agreed next steps.","We help plan payment reminders, verify the person before discussing balances and record payment commitments or disputes for the next review."),
+("Skip Tracing","search","Review outdated contact details to reconnect with an account holder.","We first review your authority to request a search and the last verified contact information. Any potential match needs verification before an account can be discussed."),
+("Asset Tracing","files","Assess available ownership records to inform recovery decisions.","We help organise lawfully available records and identify gaps in ownership information. A possible match does not establish ownership or give a right to seize property."),
+("Legal and Negotiation Support for Debt Recovery","scale","Prepare case records and negotiation options for disputed debts.","We help compile agreements, correspondence and a chronology of the dispute for discussions with the other party or your lawyer. Consult qualified counsel for legal opinions or court proceedings."),
+("Advice Before Settling a Debt","messages-square","Review a borrower’s settlement proposal before your bank decides.","We organise the payment history, proposed dates and any disputed amounts for your team. Your bank decides whether to accept, decline or request revised terms."),
+("Debt Negotiation for Waivers","handshake","Discuss requests to reduce interest, penalties or other outstanding charges.","We record the borrower’s request and separate principal, interest and fees. We discuss only the options your bank authorises and refer exceptions to your team.")
+]
+slugs='debt-collection-and-recovery consumer-debt-collection commercial-b2b-debt-collection corporate-recovery loan-recovery banking-receivables-management field-recovery tele-calling-for-recovery skip-tracing asset-tracing legal-and-negotiation-support debt-settlement-advice debt-negotiation-for-waivers'.split()
+urls=['/services/'+s+'/' for s in slugs]
+base='https://skilledassociates.com'
+pages=[]
+def icon(i):
+    return f'<svg aria-hidden="true"><use href="/assets/icons.svg#{i}"/></svg>'
+arrow=icon('arrow-right')
+logo='<a href="/"><img src="/images/logo.png" alt="Skilled Associates"></a>'
+phone=f'<a class="phone" href="tel:+918660690253">{icon("phone")} +91 86606 90253</a>'
+contact=f'<a class="btn red" href="/contact/">Contact Us {icon("arrow-up-right")}</a>'
+address='19/3-4, YES Complex, Opp. Navodaya School,<br>Dinnur Main Road, RT Nagar Post,<br>Bangalore, Karnataka 560032, India'
+nav={'/':'Home','/services/':'Services','/about/':'About Us','/faq/':'FAQs'}
+cards=[f'<a class="card" href="{url}"><span>{icon(i)}</span>{icon("arrow-up-right")}<h3>{t}</h3><p>{d}</p></a>' for url,(t,i,d,_) in zip(urls,services)]
+email='<a class="email" href="mailto:info@skilledassociates.com">info@skilledassociates.com</a>'
+business={'email':'info@skilledassociates.com','@context':'https://schema.org','@type':'LocalBusiness','name':'Skilled Associates','url':base+'/','telephone':'+918660690253','logo':base+'/images/logo.png','address':{'@type':'PostalAddress','streetAddress':address.split('<br>Bangalore')[0].replace('<br>',' '),'addressLocality':'Bangalore','addressRegion':'KA','addressCountry':'IN','postalCode':'560032'}}
+def page(path,title,desc,body):
+    pages.append(path)
+    folder=Path('.'+path)
+    folder.mkdir(parents=True,exist_ok=True)
+    links=''.join(f'<a href="{u}" class="{"active" if path==u or u=="/services/" and path in urls else ""}">{n}</a>' for u,n in nav.items())
+    schema=business if path not in urls else {'@context':'https://schema.org','@type':'Service','name':services[urls.index(path)][0],'description':desc,'provider':business,'url':base+path}
+    title=escape(title)+' | Skilled Associates'
+    (folder/'index.html').write_text(f'''<!doctype html>
+<html lang="en-IN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title><meta name="description" content="{escape(desc)}">
+<link rel="canonical" href="{base+path}"><meta property="og:title" content="{title}">
+<meta property="og:image" content="{base}/images/logo.png"><meta property="og:url" content="{base+path}">
+<link rel="stylesheet" href="/style.css"><script defer src="/site.js"></script>
+<script type="application/ld+json">{json.dumps(schema)}</script></head>
+<body><header><div class="wrap bar">{logo}<nav id="nav">{links}</nav>{phone}{contact}
+<button aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav">{icon('menu')}{icon('x')}</button></div></header>
+<main>{body}</main>
+<footer><div class="wrap"><div><h3>Skilled Associates</h3>{address}</div><div>{links}</div><div><a href="/services/">All 13 services</a><a href="{urls[4]}">Loan recovery</a><a href="{urls[2]}">B2B collections</a><a href="{urls[11]}">Settlement advice</a></div><div>{phone}{email}<a href="/contact/">Contact Us {arrow}</a></div></div></footer>
+</body></html>''')
+
+def intro(label,title,copy,photo=None):
+    photo=photo or {'Our Services':'consultation','About Us':'about','Frequently Asked Questions':'faq','Contact Us':'contact'}[title]
+    return f'<section class="banner"><div class="wrap"><div><small>{label}</small><h1>{title}</h1><p>{copy}</p></div><img src="/images/{photo}.webp" alt="" width="744" height="488"></div></section>'
+def detail(text):
+    return f'<section class="wrap detail"><h2>How we can help</h2><p>{text}</p>{contact} <a class="more" href="/services/">All services {arrow}</a></section>'
+faq=[
+('Who does Skilled Associates work for?','Banks are our clients. We follow up on assigned accounts on their behalf. If you are a borrower seeking a settlement, contact your bank directly.'),
+('Can you help with unpaid business invoices?','Yes. We help banks review overdue invoices linked to commercial facilities. Purchase orders and delivery confirmations can help establish what is owed.'),
+('Can you guarantee a waiver or recovery?','No. Outcomes depend on the account, supporting documents and the parties involved. Only the bank can approve a waiver.'),
+('Where is your office?',address)]
+questions=''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faq)
+audiences=[('Banking receivables',5,'Organise overdue accounts, track missed instalments and plan borrower follow-ups.'),
+           ('Commercial lending',2,'Review invoice disputes that affect repayment on business accounts.'),
+           ('Settlement reviews',11,'Compare borrower proposals with outstanding dues before a bank decision.')]
+paths=''.join(f'<a href="{urls[n]}"><strong>{label} {icon("arrow-up-right")}</strong><p>{copy}</p></a>' for label,n,copy in audiences)
+approach=f"""
+<section class="audience"><div class="wrap split">
+<img src="/images/consultation.webp" alt="Two professionals reviewing paperwork" loading="lazy">
+<div><small>Our experience</small><h2>How we support banks</h2>{paths}</div>
+</div></section>
+<section class="wrap process"><small>Our approach</small><h2>How recovery works</h2>
+<ol>
+<li><h3>Review the account</h3><p>We start with the agreement, payment history and any disputed charges to understand what remains unpaid.</p></li>
+<li><h3>Discuss the balance</h3><p>We discuss the overdue amount with the authorised parties and clarify any difference in their records.</p></li>
+<li><h3>Agree on next steps</h3><p>We help document payment terms or identify what needs further review if a dispute remains open.</p></li>
+</ol><a class="more" href="/about/">About Skilled Associates {arrow}</a></section>"""
+closing=f"""<section class="closing"><div class="wrap"><div><h2>Discuss your bank’s needs</h2><p>Call our RT Nagar office in Bangalore to talk through your options.</p></div>{contact}</div></section>"""
+page('/','Debt Collection & Recovery Services in Bangalore','Skilled Associates provides debt collection, loan recovery, tracing and settlement support for banks in Bangalore.',f'''
+<section class="hero"><div class="wrap">
+<small>Bangalore, India</small>
+<h1>Recovering Dues<span>.</span><br>Restoring Trust<span>.</span></h1>
+<p>Debt collection and recovery services for banks in Bangalore.</p>
+<div class="actions"><a class="btn" href="/services/">Explore Services {arrow}</a><a class="btn outline" href="tel:+918660690253">{icon("phone")} Call Us</a></div>
+</div></section>
+<section class="wrap listing"><small>What we do</small><div class="row"><h2>Our Services</h2><a class="more" href="/services/">All 13 services {icon('arrow-up-right')}</a>
+<button aria-label="Previous services">{icon('arrow-left')}</button><button aria-label="Next services">{arrow}</button></div>
+<div class="rail">{''.join(cards)}</div></section>
+{approach}
+<section class="answers"><div class="wrap split"><div><small>FAQs</small><h2>Common questions</h2></div><div>{questions}</div></div></section>
+{closing}''')
+page('/services/','Our Services in Bangalore','Explore all 13 debt recovery, receivables management, tracing and negotiation services offered by Skilled Associates in Bangalore.',intro('Skilled Associates','Our Services','Explore recovery services for your bank’s retail and commercial portfolios.')+'<div class="grid wrap">'+''.join(cards)+'</div>')
+guides=json.loads(Path('guides.json').read_text())
+for slug,url,(title,i,desc,text) in zip(slugs,urls,services):
+    heading,lead,example,items,q1,a1,q2,a2,related=guides[slug]
+    checks=''.join(f'<li>{item}</li>' for item in items)
+    links=''.join(cards[n] for n in related)
+    body=f"""
+    <div class="service">
+    {intro('<a href="/services/">Our services</a> / Bangalore',title,desc,slug)}
+    <div class="wrap overview">
+      <article><small>How we support banks</small><h2>{heading}</h2>
+        <p>{lead}</p><p>{text}</p>
+        <div class="example"><strong>{icon('files')} A practical example</strong><p>{example}</p></div>
+      </article>
+      <aside><span>{icon(i)}</span><h3>What to prepare</h3><ul>{checks}</ul>
+        <p>For the first call, describe your bank’s requirements. Please keep borrower data out of email.</p>
+        {contact}{email}
+      </aside>
+    </div>
+    <section class="answers"><div class="wrap split"><div><small>FAQs</small><h2>Common questions</h2></div>
+    <div><details><summary>{q1}</summary><p>{a1}</p></details>
+    <details><summary>{q2}</summary><p>{a2}</p></details></div></div></section>
+    <section class="wrap related"><div class="row"><h2>Related services</h2><a class="more" href="/services/">All services {arrow}</a></div>
+    <div class="pair">{links}</div></section>
+    {closing}</div>"""
+    page(url,title+' in Bangalore',desc+' Contact Skilled Associates in Bangalore.',body)
+page('/about/','About Us','Meet Skilled Associates, a debt collection and recovery business based in RT Nagar, Bangalore.',intro('Skilled Associates','About Us','Based in RT Nagar, Bangalore, we support banks with collections across retail and commercial loan portfolios.')+detail('We work on behalf of banks to reconcile accounts and follow up on missed payments by phone or in person. We document borrower proposals for the bank’s review. The bank makes all settlement and waiver decisions.')+approach[approach.index('<section class="wrap process"'):])
+page('/faq/','Frequently Asked Questions','Find out how to prepare for a debt recovery enquiry, discuss unpaid invoices and understand waiver decisions.',intro('FAQs','Frequently Asked Questions','Common questions about recovery and settlement.')+'<section class="wrap detail">'+questions+contact+'</section>')
+page('/contact/','Contact Us in Bangalore','Call Skilled Associates at +91 8660690253 or find directions to YES Complex, Dinnur Main Road, RT Nagar, Bangalore 560032.',intro('Skilled Associates','Contact Us','Call our Bangalore office to discuss your bank’s recovery requirements.')+f'''<section class="wrap detail"><h2>Speak with us</h2>{phone}{email}<h3>Office address</h3><p>{address}</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=19%2F3-4+YES+Complex+Opp+Navodaya+School+Dinnur+Main+Road+RT+Nagar+Bangalore+560032">{icon("map-pin")} Get Directions</a></section>''')
+Path('sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{base+p}</loc></url>\n' for p in pages)+'</urlset>')
+Path('robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n')
