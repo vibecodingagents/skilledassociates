@@ -10,7 +10,7 @@
 <button aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg><svg aria-hidden="true"><use href="/assets/icons.svg#x"/></svg></button></div></header>
 <main>
 <section class="wrap contact-grid">
-<form id="enquiry" data-mode="draft" method="post" action="/api/enquiry">
+<form id="enquiry" method="post" action="/api/enquiry">
 <small>Bank enquiries</small><h1>Contact Us</h1>
 <p>Tell us about your bank’s recovery needs. Please leave out borrower names, account numbers and other sensitive information.</p>
 <div class="fields">
@@ -22,8 +22,8 @@
 <label>Service<select name="service"><option>General enquiry</option><option>Debt Collection and Recovery</option><option>Consumer Debt Collection</option><option>Commercial / B2B Debt Collection</option><option>Corporate Recovery</option><option>Loan Recovery</option><option>Banking Receivables Management</option><option>Field Recovery</option><option>Tele-calling for Recovery</option><option>Skip Tracing</option><option>Asset Tracing</option><option>Legal and Negotiation Support for Debt Recovery</option><option>Advice Before Settling a Debt</option><option>Debt Negotiation for Waivers</option></select></label>
 <label>Message<textarea name="message" rows="4" maxlength="1000" required></textarea></label>
 <input hidden name="website" tabindex="-1" autocomplete="off">
-<p class="notice">Your email app will open. Press Send there to complete your enquiry.</p>
-<button class="btn red" type="submit">Open email draft <svg aria-hidden="true"><use href="/assets/icons.svg#arrow-right"/></svg></button>
+<p class="notice">We’ll use your details to respond to this enquiry.</p>
+<button class="btn red" type="submit">Send enquiry <svg aria-hidden="true"><use href="/assets/icons.svg#arrow-right"/></svg></button>
 <p id="status" role="status"></p>
 </form>
 <aside><img src="/images/contact.webp" alt=""><div><h2>Speak with us</h2><a class="phone" href="tel:+918660690253"><svg aria-hidden="true"><use href="/assets/icons.svg#phone"/></svg> +91 86606 90253</a><a class="email" href="mailto:info@skilledassociates.com">info@skilledassociates.com</a>

@@ -7,17 +7,6 @@ form.addEventListener('submit', async event => {
   const data = new URLSearchParams(new FormData(form))
   const body = ['name','bank','email','phone','service','message'].map(key => key + ': ' + data.get(key)).join('\n')
   const draft = 'mailto:info@skilledassociates.com?subject=Bank%20enquiry&body=' + encodeURIComponent(body)
-  if (form.dataset.mode === 'draft') {
-    statusBox.textContent = 'Send the draft in your email app. If it didn’t open, copy the text below and email info@skilledassociates.com.'
-    const copy = document.createElement('textarea')
-    copy.readOnly = true
-    copy.rows = 6
-    copy.value = body
-    copy.setAttribute('aria-label','Enquiry to copy')
-    statusBox.append(copy)
-    location.href = draft
-    return
-  }
   button.disabled = true
   statusBox.textContent = 'Sending…'
   try {

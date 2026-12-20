@@ -124,7 +124,7 @@ page('/faq/','Frequently Asked Questions','Find out how to prepare for a debt re
 options=''.join(f'<option>{escape(service[0])}</option>' for service in services)
 enquiry=f"""
 <section class="wrap contact-grid">
-<form id="enquiry" data-mode="draft" method="post" action="/api/enquiry">
+<form id="enquiry" method="post" action="/api/enquiry">
 <small>Bank enquiries</small><h1>Contact Us</h1>
 <p>Tell us about your bank’s recovery needs. Please leave out borrower names, account numbers and other sensitive information.</p>
 <div class="fields">
@@ -136,8 +136,8 @@ enquiry=f"""
 <label>Service<select name="service"><option>General enquiry</option>{options}</select></label>
 <label>Message<textarea name="message" rows="4" maxlength="1000" required></textarea></label>
 <input hidden name="website" tabindex="-1" autocomplete="off">
-<p class="notice">Your email app will open. Press Send there to complete your enquiry.</p>
-<button class="btn red" type="submit">Open email draft {arrow}</button>
+<p class="notice">We’ll use your details to respond to this enquiry.</p>
+<button class="btn red" type="submit">Send enquiry {arrow}</button>
 <p id="status" role="status"></p>
 </form>
 <aside><img src="/images/contact.webp" alt=""><div><h2>Speak with us</h2>{phone}{email}
