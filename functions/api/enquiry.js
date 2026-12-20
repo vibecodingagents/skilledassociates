@@ -10,11 +10,11 @@ export async function onRequestPost({request, env}) {
   const data = {}
   for (const [key, limit] of Object.entries(limits)) {
     const value = (form.get(key) || '').trim()
-    if ((!value && key !== 'phone') || value.length > limit) return reply(400)
+    if (!value || value.length > limit) return reply(400)
     data[key] = value
   }
   if (form.get('website') || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) ||
-      (data.phone && !/^[0-9 +()-]{7,24}$/.test(data.phone))) return reply(400)
+      !/^[0-9 +()-]+$/.test(data.phone) || data.phone.replace(/\D/g, '').length < 7) return reply(400)
   if (!env.DB) return reply(503)
   try {
     const result = await env.DB.prepare(
