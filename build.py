@@ -134,7 +134,7 @@ enquiry=f"""
 <label>Work email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
 <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel" pattern="[0-9 +()\\-]{{7,24}}" maxlength="24"></label>
 </div>
-<label>Service<select name="service"><option>General enquiry</option>{options}</select></label>
+<label>Service<select name="service"><option>General enquiry</option>{options}<option>Other</option></select></label>
 <label>Message<textarea name="message" rows="4" maxlength="1000" required></textarea></label>
 <input hidden name="website" tabindex="-1" autocomplete="off">
 <p class="notice">We’ll use your details to respond to this enquiry.</p>
