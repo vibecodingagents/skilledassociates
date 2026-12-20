@@ -221,5 +221,10 @@ footer .policies{margin-top:32px;padding-top:24px;border-top:1px solid #ffffff40
 @media(max-width:900px){
 .policy-layout{grid-template-columns:100%;gap:32px;padding-block:34px}
 .policy-layout aside{padding:20px}
-footer .policies strong{width:100%}
+footer .policies a:first-child{width:100%}
 }
+.policy-cards .card{display:flex;flex-direction:column;align-items:start}
+.policy-cards h2{font:700 23px DM,Arial,sans-serif;letter-spacing:-.03em;margin:22px 0 10px}
+.policy-cards .more{margin-top:auto;padding-top:20px;color:var(--red)}
+.policy-heading small{flex-wrap:wrap}
+.policy-heading a:hover{text-decoration:underline}
