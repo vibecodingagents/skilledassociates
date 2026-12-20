@@ -1,0 +1,56 @@
+{
+  "privacy-policy": {
+    "title": "Privacy Policy",
+    "intro": "How Skilled Associates handles website enquiries, measures visits and works with information supplied by banks.",
+    "sections": [
+      ["When you contact us", "The enquiry form collects your name, bank or organisation, work email, selected service and message. Your phone number is optional. We use these details to respond to you. A successful submission stores the details and submission time in our Cloudflare D1 database."],
+      ["Website analytics", "We use Google Analytics 4 to measure page visits, phone link clicks and successful enquiries. Google may use cookies and collect device and browser information. Our custom events exclude the contents of the form. You can restrict cookies in your browser or use <a href=\"https://tools.google.com/dlpage/gaoptout\">Google’s Analytics opt-out tool</a>."],
+      ["Bank and borrower information", "Banks may provide contact details, account balances and payment history for assigned recovery work. This information should be used only for authorised purposes and shared only with people who need it for that work or where the law requires disclosure. Use your bank’s official channels to correct account records."],
+      ["Storage and privacy requests", "Website enquiries have no automatic deletion schedule. Please email us to ask about access, correction or deletion. We may need to verify your identity and check any legal or contractual record-keeping obligations. Do not include identity documents, loan numbers, passwords or one-time codes in your request."]
+    ]
+  },
+  "terms-and-conditions": {
+    "title": "Terms & Conditions",
+    "intro": "These terms cover use of the Skilled Associates website and its enquiry form.",
+    "sections": [
+      ["What this website offers", "The service descriptions and examples provide general information. They do not constitute legal or financial advice. Sending an enquiry does not create a service contract. The scope of each bank assignment depends on the agreement with that bank."],
+      ["Recovery and settlement decisions", "Skilled Associates works on behalf of banks. Recovery outcomes cannot be guaranteed. Only the bank can approve a waiver, settlement or change to a repayment schedule. This website does not accept loan payments."],
+      ["Using the enquiry form", "Provide accurate business contact details and submit only information you are authorised to share. Do not upload confidential account information, impersonate another person or use the form to send spam. Read our <a href=\"/privacy-policy/\">Privacy Policy</a> before submitting."],
+      ["Content and external links", "Site text, logos and images belong to their respective owners. Obtain permission before reusing protected material unless the law allows your use. External sites operate under their own policies."],
+      ["Applicable law", "These website terms are governed by Indian law. Nothing here limits rights or remedies that cannot be excluded under applicable law. For account-specific obligations, refer to your bank’s written agreement."]
+    ]
+  },
+  "code-of-conduct": {
+    "title": "Code of Conduct",
+    "intro": "The standards expected of representatives who contact borrowers on behalf of a bank.",
+    "sections": [
+      ["Identify yourself", "State your name, Skilled Associates and the bank you represent. Provide identification and evidence of authorisation for field visits. Give the person a chance to verify your authority through the bank before discussing an account."],
+      ["Treat people with dignity", "Use clear, respectful language. Never threaten, intimidate, shame, mislead or pressure anyone. Do not pose as a police officer, court official or bank employee. Never use family members, colleagues or neighbours to pressure a borrower."],
+      ["Protect confidential information", "Verify the person’s identity before sharing account information. Use only authorised communication channels. Never ask for a PIN, password, card security code or one-time password."],
+      ["Work within bank instructions", "Follow the bank’s written mandate and applicable Reserve Bank of India directions. Record disputes and commitments accurately. Refer decisions outside your authority to the bank. Never promise a settlement or collect money for personal benefit."],
+      ["Raise concerns", "Report suspected misconduct through <a href=\"/grievance-redressal/\">Grievance Redressal</a>. Include the date, time and nature of the contact so the incident can be identified."]
+    ]
+  },
+  "fair-recovery-practices": {
+    "title": "Fair Recovery Practices",
+    "intro": "What borrowers can expect during recovery calls, visits and repayment discussions.",
+    "sections": [
+      ["Calls and messages", "Recovery calls about overdue loans should take place between 8 am and 7 pm local time, subject to stricter rules for the loan or bank. Persistent calls, anonymous threats and inappropriate messages are unacceptable. If you have been contacted by mistake, tell the caller without sharing financial information."],
+      ["Field visits", "Ask to see identification and the bank’s authority for the visit. Discussions should take place privately and at a reasonable time. A visit does not by itself authorise entry into your home or removal of property."],
+      ["Checking a balance", "Ask for a breakdown of principal, interest, charges and payments received. If a payment appears to be missing, raise it with the bank and keep your receipt. Use the bank’s secure channel for supporting documents."],
+      ["Payments and settlements", "Confirm payment instructions directly with your bank. Never transfer funds to a representative’s personal account. Keep an official receipt and get written confirmation from the bank before relying on any revised terms."],
+      ["If something goes wrong", "You may <a href=\"/grievance-redressal/\">report a concern</a> to Skilled Associates or contact your bank’s grievance team directly."]
+    ]
+  },
+  "grievance-redressal": {
+    "title": "Grievance Redressal",
+    "intro": "Report a recovery call, field visit, privacy concern or contact made to the wrong person.",
+    "sections": [
+      ["Contact Skilled Associates", "Email <a href=\"mailto:info@skilledassociates.com?subject=Recovery%20grievance\">info@skilledassociates.com</a> with the subject “Recovery grievance”, call <a href=\"tel:+918660690253\">+91 86606 90253</a> or write to our Bangalore office listed on this page. These are our general office contacts. You can also complain directly to your bank."],
+      ["What to include", "Give your preferred contact details, the bank’s name, the date and time of the incident, the representative’s name if known and a brief description of what happened. Explain what you would like reviewed. Keep a copy of your complaint."],
+      ["Keep financial details private", "Leave out account numbers, Aadhaar or PAN details, passwords, PINs and one-time codes. Keep any supporting evidence and ask the bank how to share it securely."],
+      ["Escalate to the bank", "Use the grievance contact on your bank’s official website or statement. Ask for a complaint reference and the expected response date. For a disputed balance, payment correction or settlement decision, the bank is the appropriate contact."],
+      ["Further escalation", "If the bank rejects your complaint in whole or in part and you are dissatisfied, or you receive no reply within 30 days of the bank receiving it, you may be eligible to approach the RBI Ombudsman. Check eligibility and filing deadlines on the <a href=\"https://cms.rbi.org.in/\">RBI Complaint Management System</a>. The 30 days relate to your complaint to the bank."]
+    ]
+  }
+}

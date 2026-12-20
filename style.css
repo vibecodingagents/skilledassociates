@@ -206,3 +206,20 @@ html{scroll-behavior:smooth}
 #status a{text-decoration:underline}
 @media(max-width:900px){.contact-grid{grid-template-columns:1fr;gap:30px;padding-block:32px}}
 @media(max-width:580px){.fields{grid-template-columns:1fr}}
+
+footer .policies{margin-top:32px;padding-top:24px;border-top:1px solid #ffffff40;gap:12px 24px;font-size:15px}
+.policy-heading{background:#f2f6fc;padding:clamp(36px,5vw,70px) 0}
+.policy-heading h1{font-size:clamp(40px,5vw,72px)}
+.policy-heading p{max-width:730px;font-size:18px}
+.policy-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);gap:7%;align-items:start;padding-block:56px}
+.policy-layout h2{font-size:32px;margin-bottom:12px;letter-spacing:-.025em}
+.policy-layout section+section{margin-top:32px}
+.policy-layout p{line-height:1.8;overflow-wrap:anywhere}
+.policy-layout p a,.notice a{text-decoration:underline;color:var(--navy)}
+.policy-layout aside{background:#f2f6fc;padding:28px;border-radius:16px}
+.policy-layout aside .email{margin:12px 0 20px}
+@media(max-width:900px){
+.policy-layout{grid-template-columns:100%;gap:32px;padding-block:34px}
+.policy-layout aside{padding:20px}
+footer .policies strong{width:100%}
+}

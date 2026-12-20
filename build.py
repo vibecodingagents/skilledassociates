@@ -33,6 +33,9 @@ nav={'/':'Home','/services/':'Services','/about/':'About Us','/faq/':'FAQs'}
 cards=[f'<a class="card" href="{url}"><span>{icon(i)}</span>{icon("arrow-up-right")}<h3>{t}</h3><p>{d}</p></a>' for url,(t,i,d,_) in zip(urls,services)]
 email='<a class="email" href="mailto:info@skilledassociates.com">info@skilledassociates.com</a>'
 business={'email':'info@skilledassociates.com','@context':'https://schema.org','@type':'LocalBusiness','name':'Skilled Associates','url':base+'/','telephone':'+918660690253','logo':base+'/images/logo.png','address':{'@type':'PostalAddress','streetAddress':address.split('<br>Bangalore')[0].replace('<br>',' '),'addressLocality':'Bangalore','addressRegion':'KA','addressCountry':'IN','postalCode':'560032'}}
+policies=json.loads(Path('policies.json').read_text())
+policy_links=''.join(f'<a href="/{slug}/">{escape(item["title"])}</a>' for slug,item in policies.items())
+
 def page(path,title,desc,body):
     pages.append(path)
     folder=Path('.'+path)
@@ -60,7 +63,8 @@ def page(path,title,desc,body):
 <body><header><div class="wrap bar">{logo}<nav id="nav">{links}</nav>{phone}{contact}
 <button aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav">{icon('menu')}{icon('x')}</button></div></header>
 <main>{body}</main>
-<footer><div class="wrap"><div><h3>Skilled Associates</h3>{address}</div><div>{links}</div><div><a href="/services/">Services</a><a href="{urls[4]}">Loan recovery</a><a href="{urls[2]}">B2B collections</a><a href="{urls[11]}">Settlement advice</a></div><div>{phone}{email}<a href="/contact/">Contact Us {arrow}</a></div></div></footer>
+<footer><div class="wrap"><div><h3>Skilled Associates</h3>{address}</div><div>{links}</div><div><a href="/services/">Services</a><a href="{urls[4]}">Loan recovery</a><a href="{urls[2]}">B2B collections</a><a href="{urls[11]}">Settlement advice</a></div><div>{phone}{email}<a href="/contact/">Contact Us {arrow}</a></div></div>
+<div class="wrap policies"><strong>Legal &amp; Compliance</strong>{policy_links}</div></footer>
 </body></html>''')
 
 def intro(label,title,copy,photo=None):
@@ -147,7 +151,7 @@ enquiry=f"""
 <label>Service<select name="service"><option>General enquiry</option>{options}<option>Other</option></select></label>
 <label>Message<textarea name="message" rows="4" maxlength="1000" required></textarea></label>
 <input hidden name="website" tabindex="-1" autocomplete="off">
-<p class="notice">We’ll use your details to respond to this enquiry.</p>
+<p class="notice">We’ll use your details to respond to this enquiry. <a href="/privacy-policy/">Privacy Policy</a></p>
 <button class="btn red" type="submit">Send enquiry {arrow}</button>
 <p id="status" role="status"></p>
 </form>
@@ -156,5 +160,18 @@ enquiry=f"""
 <a class="more" href="https://www.google.com/maps/search/?api=1&amp;query=19%2F3-4+YES+Complex+Opp+Navodaya+School+Dinnur+Main+Road+RT+Nagar+Bangalore+560032">{icon('map-pin')} Get directions</a></div></aside>
 </section><script defer src="/enquiry.js"></script>"""
 page('/contact/','Contact Us in Bangalore','Contact Skilled Associates about bank recovery services in Bangalore. Send an enquiry or call +91 8660690253.',enquiry)
+for slug, policy in policies.items():
+    sections = ''.join(f'<section><h2>{heading}</h2><p>{copy}</p></section>'
+                       for heading, copy in policy['sections'])
+    page(f'/{slug}/', policy['title'], policy['intro'], f"""
+    <div class="policy-heading"><div class="wrap">
+      <small>Legal &amp; compliance · Draft for review</small>
+      <h1>{escape(policy['title'])}</h1><p>{policy['intro']}</p>
+    </div></div>
+    <div class="wrap policy-layout">
+      <article>{sections}</article>
+      <aside><h2>Skilled Associates</h2>{phone}{email}<p>{address}</p></aside>
+    </div>""")
+
 Path('sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{base+p}</loc></url>\n' for p in pages)+'</urlset>')
 Path('robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n')
