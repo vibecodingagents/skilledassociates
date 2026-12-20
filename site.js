@@ -32,3 +32,19 @@ if ('IntersectionObserver' in window) {
   })
   document.querySelectorAll('.split, .process li, .closing .wrap').forEach(item => reveal.observe(item))
 }
+
+// Keep analytics failures independent of enquiry and call handling.
+function trackContactEvent(name, parameters) {
+  try {
+    window.gtag?.('event', name, parameters)
+  } catch {
+    // Tracking may be blocked by the browser.
+  }
+}
+
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="tel:"]')
+  if (!link) return
+  const placement = link.closest('header, footer, main')?.localName || 'other'
+  trackContactEvent('phone_click', {link_placement: placement})
+})

@@ -18,6 +18,7 @@ form.addEventListener('submit', async event => {
     if (response.status === 201 && (await response.json()).received === true) {
       form.reset()
       statusBox.textContent = 'Thank you. We received your enquiry.'
+      window.trackContactEvent?.('generate_lead', {form_id: 'enquiry'})
       return
     }
   } catch {
