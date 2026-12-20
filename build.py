@@ -20,6 +20,7 @@ services = [
 slugs='debt-collection-and-recovery consumer-debt-collection commercial-b2b-debt-collection corporate-recovery loan-recovery banking-receivables-management field-recovery tele-calling-for-recovery skip-tracing asset-tracing legal-and-negotiation-support debt-settlement-advice debt-negotiation-for-waivers'.split()
 urls=['/services/'+s+'/' for s in slugs]
 base='https://skilledassociates.com'
+ga_id='G-C7RWP4EGWT'
 pages=[]
 def icon(i):
     return f'<svg aria-hidden="true"><use href="/assets/icons.svg#{i}"/></svg>'
@@ -42,6 +43,13 @@ def page(path,title,desc,body):
     (folder/'index.html').write_text(f'''<!doctype html>
 <html lang="en-IN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id={ga_id}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {{ dataLayer.push(arguments); }}
+  gtag('js', new Date());
+  gtag('config', '{ga_id}');
+</script>
 <title>{title}</title><meta name="description" content="{escape(desc)}">
 <link rel="canonical" href="{base+path}"><meta property="og:title" content="{title}">
 <meta property="og:image" content="{base}/images/logo.png"><meta property="og:url" content="{base+path}">
