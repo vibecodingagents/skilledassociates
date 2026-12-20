@@ -121,6 +121,29 @@ for slug,url,(title,i,desc,text) in zip(slugs,urls,services):
     page(url,title+' in Bangalore',desc+' Contact Skilled Associates in Bangalore.',body)
 page('/about/','About Us','Meet Skilled Associates, a debt collection and recovery business based in RT Nagar, Bangalore.',intro('Skilled Associates','About Us','Based in RT Nagar, Bangalore, we support banks with collections across retail and commercial loan portfolios.')+detail('We work on behalf of banks to reconcile accounts and follow up on missed payments by phone or in person. We document borrower proposals for the bank’s review. The bank makes all settlement and waiver decisions.')+approach[approach.index('<section class="wrap process"'):])
 page('/faq/','Frequently Asked Questions','Find out how to prepare for a debt recovery enquiry, discuss unpaid invoices and understand waiver decisions.',intro('FAQs','Frequently Asked Questions','Common questions about recovery and settlement.')+'<section class="wrap detail">'+questions+contact+'</section>')
-page('/contact/','Contact Us in Bangalore','Call Skilled Associates at +91 8660690253 or find directions to YES Complex, Dinnur Main Road, RT Nagar, Bangalore 560032.',intro('Skilled Associates','Contact Us','Call our Bangalore office to discuss your bank’s recovery requirements.')+f'''<section class="wrap detail"><h2>Speak with us</h2>{phone}{email}<h3>Office address</h3><p>{address}</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=19%2F3-4+YES+Complex+Opp+Navodaya+School+Dinnur+Main+Road+RT+Nagar+Bangalore+560032">{icon("map-pin")} Get Directions</a></section>''')
+options=''.join(f'<option>{escape(service[0])}</option>' for service in services)
+enquiry=f"""
+<section class="wrap contact-grid">
+<form id="enquiry" data-mode="draft" method="post" action="/api/enquiry">
+<small>Bank enquiries</small><h1>Contact Us</h1>
+<p>Tell us about your bank’s recovery needs. Please leave out borrower names, account numbers and other sensitive information.</p>
+<div class="fields">
+<label>Full name<input name="name" autocomplete="name" required maxlength="100"></label>
+<label>Bank or organisation<input name="bank" autocomplete="organization" required maxlength="150"></label>
+<label>Work email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+<label>Phone (optional)<input type="tel" name="phone" autocomplete="tel" pattern="[0-9 +()\\-]{{7,24}}" maxlength="24"></label>
+</div>
+<label>Service<select name="service"><option>General enquiry</option>{options}</select></label>
+<label>Message<textarea name="message" rows="4" maxlength="1000" required></textarea></label>
+<input hidden name="website" tabindex="-1" autocomplete="off">
+<p class="notice">Your email app will open. Press Send there to complete your enquiry.</p>
+<button class="btn red" type="submit">Open email draft {arrow}</button>
+<p id="status" role="status"></p>
+</form>
+<aside><img src="/images/contact.webp" alt=""><div><h2>Speak with us</h2>{phone}{email}
+<h3>Office address</h3><p>{address}</p>
+<a class="more" href="https://www.google.com/maps/search/?api=1&amp;query=19%2F3-4+YES+Complex+Opp+Navodaya+School+Dinnur+Main+Road+RT+Nagar+Bangalore+560032">{icon('map-pin')} Get directions</a></div></aside>
+</section><script defer src="/enquiry.js"></script>"""
+page('/contact/','Contact Us in Bangalore','Contact Skilled Associates about bank recovery services in Bangalore. Send an enquiry or call +91 8660690253.',enquiry)
 Path('sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{base+p}</loc></url>\n' for p in pages)+'</urlset>')
 Path('robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n')
