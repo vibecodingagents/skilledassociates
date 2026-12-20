@@ -132,7 +132,7 @@ enquiry=f"""
 <label>Full name<input name="name" autocomplete="name" required maxlength="100"></label>
 <label>Bank or organisation<input name="bank" autocomplete="organization" required maxlength="150"></label>
 <label>Work email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
-<label>Phone number (required)<input type="tel" name="phone" autocomplete="tel" required pattern="(?:[ +\\(\\)\\-]*[0-9]){{7,}}[ +\\(\\)\\-]*" maxlength="24" title="Enter at least 7 digits, optionally with spaces, plus, brackets or hyphens"></label>
+<label>Phone number (optional)<input type="tel" name="phone" autocomplete="tel" pattern="(?:[ +\\(\\)\\-]*[0-9]){{7,}}[ +\\(\\)\\-]*" maxlength="24" title="Enter at least 7 digits, optionally with spaces, plus, brackets or hyphens"></label>
 </div>
 <label>Service<select name="service"><option>General enquiry</option>{options}<option>Other</option></select></label>
 <label>Message<textarea name="message" rows="4" maxlength="1000" required></textarea></label>
