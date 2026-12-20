@@ -45,6 +45,8 @@ def page(path,title,desc,body):
 <title>{title}</title><meta name="description" content="{escape(desc)}">
 <link rel="canonical" href="{base+path}"><meta property="og:title" content="{title}">
 <meta property="og:image" content="{base}/images/logo.png"><meta property="og:url" content="{base+path}">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="stylesheet" href="/style.css"><script defer src="/site.js"></script>
 <script type="application/ld+json">{json.dumps(schema)}</script></head>
 <body><header><div class="wrap bar">{logo}<nav id="nav">{links}</nav>{phone}{contact}
