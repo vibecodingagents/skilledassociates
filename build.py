@@ -50,7 +50,7 @@ def page(path,title,desc,body):
 <body><header><div class="wrap bar">{logo}<nav id="nav">{links}</nav>{phone}{contact}
 <button aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav">{icon('menu')}{icon('x')}</button></div></header>
 <main>{body}</main>
-<footer><div class="wrap"><div><h3>Skilled Associates</h3>{address}</div><div>{links}</div><div><a href="/services/">All 13 services</a><a href="{urls[4]}">Loan recovery</a><a href="{urls[2]}">B2B collections</a><a href="{urls[11]}">Settlement advice</a></div><div>{phone}{email}<a href="/contact/">Contact Us {arrow}</a></div></div></footer>
+<footer><div class="wrap"><div><h3>Skilled Associates</h3>{address}</div><div>{links}</div><div><a href="/services/">Services</a><a href="{urls[4]}">Loan recovery</a><a href="{urls[2]}">B2B collections</a><a href="{urls[11]}">Settlement advice</a></div><div>{phone}{email}<a href="/contact/">Contact Us {arrow}</a></div></div></footer>
 </body></html>''')
 
 def intro(label,title,copy,photo=None):
