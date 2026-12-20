@@ -123,6 +123,7 @@ page('/about/','About Us','Meet Skilled Associates, a debt collection and recove
 page('/faq/','Frequently Asked Questions','Find out how to prepare for a debt recovery enquiry, discuss unpaid invoices and understand waiver decisions.',intro('FAQs','Frequently Asked Questions','Common questions about recovery and settlement.')+'<section class="wrap detail">'+questions+contact+'</section>')
 options=''.join(f'<option>{escape(service[0])}</option>' for service in services)
 enquiry=f"""
+<img class="contact-photo wrap" src="/images/contact.webp" alt="">
 <section class="wrap contact-grid">
 <form id="enquiry" method="post" action="/api/enquiry">
 <small>Bank enquiries</small><h1>Contact Us</h1>
@@ -140,7 +141,7 @@ enquiry=f"""
 <button class="btn red" type="submit">Send enquiry {arrow}</button>
 <p id="status" role="status"></p>
 </form>
-<aside><img src="/images/contact.webp" alt=""><div><h2>Speak with us</h2>{phone}{email}
+<aside><div><h2>Speak with us</h2>{phone}{email}
 <h3>Office address</h3><p>{address}</p>
 <a class="more" href="https://www.google.com/maps/search/?api=1&amp;query=19%2F3-4+YES+Complex+Opp+Navodaya+School+Dinnur+Main+Road+RT+Nagar+Bangalore+560032">{icon('map-pin')} Get directions</a></div></aside>
 </section><script defer src="/enquiry.js"></script>"""
