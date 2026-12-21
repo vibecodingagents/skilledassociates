@@ -37,8 +37,15 @@ policies=json.loads(Path('policies.json').read_text())
 policy_links = ''.join(f'<a href="/{slug}/">{escape(policies[slug]["title"])}</a>'
                        for slug in ('grievance-redressal', 'privacy-policy'))
 
+def finance_strip():
+    template = Path('components/finance-strip.html').read_text()
+    group = Path('components/finance-group.html').read_text()
+    return template.format(primary=group.format(hidden=''),
+                           duplicate=group.format(hidden=' aria-hidden="true"'))
+
 def page(path,title,desc,body):
     pages.append(path)
+    strip_style = '<link rel="stylesheet" href="/assets/finance-strip.css">' if 'class="finance-strip"' in body else ''
     folder=Path('.'+path)
     folder.mkdir(parents=True,exist_ok=True)
     links=''.join(f'<a href="{u}" class="{"active" if path==u or u=="/services/" and path in urls else ""}">{n}</a>' for u,n in nav.items())
@@ -59,7 +66,7 @@ def page(path,title,desc,body):
 <meta property="og:image" content="{base}/images/logo.png"><meta property="og:url" content="{base+path}">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
-<link rel="stylesheet" href="/style.css"><script defer src="/site.js"></script>
+<link rel="stylesheet" href="/style.css">{strip_style}<script defer src="/site.js"></script>
 <script type="application/ld+json">{json.dumps(schema)}</script></head>
 <body><header><div class="wrap bar">{logo}<nav id="nav">{links}</nav>{phone}{contact}
 <button aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav">{icon('menu')}{icon('x')}</button></div></header>
@@ -102,6 +109,7 @@ page('/','Debt Collection & Recovery Services in Bangalore','Skilled Associates 
 <p>Debt collection and recovery services for banks in Bangalore.</p>
 <div class="actions"><a class="btn" href="/services/">Explore Services {arrow}</a><a class="btn outline" href="tel:+918660690253">{icon("phone")} Call Us</a></div>
 </div></section>
+{finance_strip()}
 <section class="wrap listing"><small>What we do</small><div class="row"><h2>Our Services</h2><a class="more" href="/services/">All 13 services {icon('arrow-up-right')}</a>
 <button aria-label="Previous services">{icon('arrow-left')}</button><button aria-label="Next services">{arrow}</button></div>
 <div class="rail">{''.join(cards)}</div></section>
@@ -134,7 +142,7 @@ for slug,url,(title,i,desc,text) in zip(slugs,urls,services):
     <div class="pair">{links}</div></section>
     {closing}</div>"""
     page(url,title+' in Bangalore',desc+' Contact Skilled Associates in Bangalore.',body)
-page('/about/','About Us','Meet Skilled Associates, a debt collection and recovery business based in RT Nagar, Bangalore.',intro('Skilled Associates','About Us','Based in RT Nagar, Bangalore, we support banks with collections across retail and commercial loan portfolios.')+detail('We work on behalf of banks to reconcile accounts and follow up on missed payments by phone or in person. We document borrower proposals for the bank’s review. The bank makes all settlement and waiver decisions.')+approach[approach.index('<section class="wrap process"'):])
+page('/about/','About Us','Meet Skilled Associates, a debt collection and recovery business based in RT Nagar, Bangalore.',intro('Skilled Associates','About Us','Based in RT Nagar, Bangalore, we support banks with collections across retail and commercial loan portfolios.')+detail('We work on behalf of banks to reconcile accounts and follow up on missed payments by phone or in person. We document borrower proposals for the bank’s review. The bank makes all settlement and waiver decisions.')+finance_strip()+approach[approach.index('<section class="wrap process"'):])
 page('/faq/','Frequently Asked Questions','Find out how to prepare for a debt recovery enquiry, discuss unpaid invoices and understand waiver decisions.',intro('FAQs','Frequently Asked Questions','Common questions about recovery and settlement.')+'<section class="wrap detail">'+questions+contact+'</section>')
 options=''.join(f'<option>{escape(service[0])}</option>' for service in services)
 enquiry=f"""

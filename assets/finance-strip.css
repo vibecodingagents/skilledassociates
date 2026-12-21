@@ -1,0 +1,136 @@
+/* All styles scoped to the financial logo strip. */
+.finance-strip {
+  --strip-bg: #f7f6f2;
+  --card-width: 202px;
+  --card-height: 102px;
+  --gap: 24px;
+  --duration: 30s;
+  box-sizing: border-box;
+  background: var(--strip-bg);
+  color: #626262;
+
+  padding: 30px 0 36px;
+}
+.finance-strip *, .finance-strip *::before, .finance-strip *::after { box-sizing: border-box; }
+.finance-strip__heading {
+  margin: 0; font-family: DM, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+  text-align: center;
+}
+.finance-strip__viewport {
+  max-width: min(1560px, 100%);
+  margin-inline: auto;
+  overflow: hidden;
+  position: relative;
+}
+.finance-strip__track {
+  display: flex;
+  width: max-content;
+  animation: finance-scroll var(--duration) linear infinite;
+}
+.finance-strip__group {
+  list-style: none;
+  display: flex;
+  flex: none;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0 var(--gap) 0 0;
+}
+.finance-strip__card {
+  width: var(--card-width);
+  height: var(--card-height);
+  flex: none;
+  border: 1px solid #e7e6e3;
+  border-radius: 16px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 14px;
+  box-shadow: 0 1px 2px #00000003;
+}
+.finance-strip__card img {
+  width: 100%;
+  height: 39px;
+  display: block;
+  object-fit: contain;
+}
+.finance-strip__card span {
+  font-size: 12px;
+  line-height: 1.3;
+  color: #707070;
+  text-align: center;
+  white-space: nowrap;
+}
+.finance-strip__title {
+  position: relative;
+  max-width: 1300px;
+  margin: 0 auto 18px;
+  padding: 0 58px;
+  display: grid;
+  place-items: center;
+  min-height: 34px;
+}
+.finance-strip__toggle {
+  appearance: none;
+  position: absolute;
+  right: 14px;
+  margin: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #dcdad3;
+  color: #525966;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.finance-strip__toggle::before {
+  box-sizing: content-box;
+  content: "";
+  width: 4px;
+  height: 11px;
+  border-inline: 3px solid;
+}
+.finance-strip__toggle:checked::before {
+  width: 0;
+  height: 0;
+  border: 6px solid transparent;
+  border-right: none;
+  border-left: 10px solid;
+  margin-left: 3px;
+}
+.finance-strip__toggle:focus-visible { outline: 3px solid var(--navy); }
+.finance-strip__viewport {
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+.finance-strip:has(.finance-strip__toggle:checked) .finance-strip__track {
+  animation-play-state: paused;
+}
+@media (hover: hover) {
+  .finance-strip__viewport:hover .finance-strip__track { animation-play-state: paused; }
+}
+@keyframes finance-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (max-width: 600px) {
+  .finance-strip { --card-width: 166px; --card-height: 92px; padding-block: 23px 27px; }
+  .finance-strip__heading { font-size: 11px; text-wrap: balance; }
+  .finance-strip__card img { height: 34px; }
+  .finance-strip__card span { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .finance-strip__track { animation: none; width: 100%; }
+  .finance-strip__viewport { mask-image: none; }
+  .finance-strip__group { width: 100%; padding: 0 12px; flex-wrap: wrap; justify-content: center; }
+  .finance-strip__group[aria-hidden], .finance-strip__toggle { display: none; }
+}
+/* Balance the taller Bajaj mark while keeping the captions aligned. */
+.finance-strip__card img[src$="/bajaj-finance.png"] { transform: scale(1.2); }
