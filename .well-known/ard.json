@@ -1,0 +1,16 @@
+{
+  "specVersion": "0.9",
+  "entries": [
+    {
+      "identifier": "urn:air:skilledassociates:website:directory",
+      "displayName": "Skilled Associates services and policies",
+      "type": "application/agent-skills+md",
+      "url": "https://skilledassociates.com/.well-known/skills/skilled-associates/SKILL.md",
+      "representativeQueries": [
+        "What debt recovery services does Skilled Associates offer banks?",
+        "Where can I find the fair recovery practices and grievance policy?",
+        "How can I contact Skilled Associates in Bangalore?"
+      ]
+    }
+  ]
+}

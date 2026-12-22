@@ -1,2 +1,5 @@
 https://skilledassociates-demo.pages.dev/*
   X-Robots-Tag: noindex, nofollow
+
+/.well-known/skills/skilled-associates/SKILL.md
+  Content-Type: application/agent-skills+md

@@ -232,3 +232,29 @@ def write_llms():
     Path('llms.txt').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 write_llms()
+
+
+def write_ard():
+    manifest = {
+        "specVersion": "0.9",
+        "entries": [{
+            "identifier": "urn:air:skilledassociates:website:directory",
+            "displayName": "Skilled Associates services and policies",
+            "type": "application/agent-skills+md",
+            "url": f"{base}/.well-known/skills/skilled-associates/SKILL.md",
+            "representativeQueries": [
+                "What debt recovery services does Skilled Associates offer banks?",
+                "Where can I find the fair recovery practices and grievance policy?",
+                "How can I contact Skilled Associates in Bangalore?",
+            ],
+        }],
+    }
+    directory = Path('.well-known')
+    directory.mkdir(exist_ok=True)
+    # Discovery clients check both paths and compare their contents.
+    content = json.dumps(manifest, indent=2) + '\n'
+    for filename in ('ai-catalog.json', 'ard.json'):
+        (directory / filename).write_text(content, encoding='utf-8')
+
+
+write_ard()
