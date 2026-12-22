@@ -25,7 +25,7 @@ pages=[]
 def icon(i):
     return f'<svg aria-hidden="true"><use href="/assets/icons.svg#{i}"/></svg>'
 arrow=icon('arrow-right')
-logo='<a href="/"><img src="/images/logo.png" alt="Skilled Associates"></a>'
+logo='<a href="/"><img src="/images/logo.png" alt="Skilled Associates" width="3330" height="1254" style="height:auto"></a>'
 phone=f'<a class="phone" href="tel:+918660690253">{icon("phone")} +91 86606 90253</a>'
 contact=f'<a class="btn red" href="/contact/">Contact Us {icon("arrow-up-right")}</a>'
 address='19/3-4, YES Complex, Opp. Navodaya School,<br>Dinnur Main Road, RT Nagar Post,<br>Bangalore, Karnataka 560032, India'
@@ -50,6 +50,7 @@ def page(path,title,desc,body):
     folder.mkdir(parents=True,exist_ok=True)
     links=''.join(f'<a href="{u}" class="{"active" if path==u or u=="/services/" and path in urls else ""}">{n}</a>' for u,n in nav.items())
     schema=business if path not in urls else {'@context':'https://schema.org','@type':'Service','name':services[urls.index(path)][0],'description':desc,'provider':business,'url':base+path}
+    card = base + '/images/social/' + (path.strip('/').split('/')[-1] or 'home') + '.jpg'
     title=escape(title)+' | Skilled Associates'
     (folder/'index.html').write_text(f'''<!doctype html>
 <html lang="en-IN"><head>
@@ -63,7 +64,21 @@ def page(path,title,desc,body):
 </script>
 <title>{title}</title><meta name="description" content="{escape(desc)}">
 <link rel="canonical" href="{base+path}"><meta property="og:title" content="{title}">
-<meta property="og:image" content="{base}/images/logo.png"><meta property="og:url" content="{base+path}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Skilled Associates">
+<meta property="og:locale" content="en_IN">
+<meta property="og:description" content="{escape(desc)}">
+<meta property="og:image" content="{card}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{title}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{escape(desc)}">
+<meta name="twitter:image" content="{card}">
+<meta name="twitter:image:alt" content="{title}">
+<meta property="og:url" content="{base+path}">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="stylesheet" href="/style.css">{strip_style}<script defer src="/site.js"></script>
@@ -75,9 +90,29 @@ def page(path,title,desc,body):
 <div class="wrap policies"><a href="/legal-compliance/"><strong>Legal &amp; Compliance</strong></a>{policy_links}</div></footer>
 </body></html>''')
 
+photo_alt = {
+    'consultation': 'Two professionals reviewing paperwork across a desk',
+    'about': 'Four colleagues gathered around a laptop',
+    'faq': 'Open notebook and pen beside a coffee cup',
+    'debt-collection-and-recovery': 'Calculator and receipts beside a handwritten payment ledger',
+    'consumer-debt-collection': 'Woman checking her phone while holding a statement',
+    'commercial-b2b-debt-collection': 'Two warehouse staff reviewing an invoice',
+    'corporate-recovery': 'Business representatives meeting in a conference room',
+    'loan-recovery': 'Loan schedule beside a model house, keys and calculator',
+    'banking-receivables-management': 'Analyst reviewing financial charts on a monitor',
+    'field-recovery': 'Field representative carrying a folder outside a building',
+    'tele-calling-for-recovery': 'Telephone representative wearing a headset',
+    'skip-tracing': 'Staff member checking correspondence in a mail sorting cabinet',
+    'asset-tracing': 'Excavators lined up in an equipment yard',
+    'legal-and-negotiation-support': 'Legal files and a balance scale on a desk',
+    'debt-settlement-advice': 'Two people reading a document beside a calculator',
+    'debt-negotiation-for-waivers': 'Two people shaking hands over paperwork',
+}
+
 def intro(label,title,copy,photo=None):
     photo=photo or {'Our Services':'consultation','About Us':'about','Frequently Asked Questions':'faq','Contact Us':'contact'}[title]
-    return f'<section class="banner"><div class="wrap"><div><small>{label}</small><h1>{title}</h1><p>{copy}</p></div><img src="/images/{photo}.webp" alt="" width="744" height="488"></div></section>'
+    width, height = (1200, 800) if photo == 'consultation' else (744, 488)
+    return f'<section class="banner"><div class="wrap"><div><small>{label}</small><h1>{title}</h1><p>{copy}</p></div><img src="/images/{photo}.webp" alt="{photo_alt[photo]}" width="{width}" height="{height}"></div></section>'
 def detail(text):
     return f'<section class="wrap detail"><h2>How we can help</h2><p>{text}</p>{contact} <a class="more" href="/services/">All services {arrow}</a></section>'
 faq=[
@@ -92,7 +127,7 @@ audiences=[('Banking receivables',5,'Organise overdue accounts, track missed ins
 paths=''.join(f'<a href="{urls[n]}"><strong>{label} {icon("arrow-up-right")}</strong><p>{copy}</p></a>' for label,n,copy in audiences)
 approach=f"""
 <section class="audience"><div class="wrap split">
-<img src="/images/consultation.webp" alt="Two professionals reviewing paperwork" loading="lazy">
+<img src="/images/consultation.webp" alt="Two professionals reviewing paperwork" width="1200" height="800" loading="lazy">
 <div><small>Our experience</small><h2>How we support banks</h2>{paths}</div>
 </div></section>
 <section class="wrap process"><small>Our approach</small><h2>How recovery works</h2>
@@ -102,7 +137,7 @@ approach=f"""
 <li><h3>Agree on next steps</h3><p>We help document payment terms or identify what needs further review if a dispute remains open.</p></li>
 </ol><a class="more" href="/about/">About Skilled Associates {arrow}</a></section>"""
 closing=f"""<section class="closing"><div class="wrap"><div><h2>Discuss your bank’s needs</h2><p>Call our RT Nagar office in Bangalore to talk through your options.</p></div>{contact}</div></section>"""
-page('/','Debt Collection & Recovery Services in Bangalore','Skilled Associates provides debt collection, loan recovery, tracing and settlement support for banks in Bangalore.',f'''
+page('/','Debt Recovery Agency in Bangalore','Skilled Associates provides debt collection, loan recovery, field recovery and receivables management services for banks in Bangalore.',f'''
 <section class="hero"><div class="wrap">
 <small>Bangalore, India</small>
 <h1>Recovering Dues<span>.</span><br>Restoring Trust<span>.</span></h1>
@@ -116,8 +151,17 @@ page('/','Debt Collection & Recovery Services in Bangalore','Skilled Associates 
 {approach}
 <section class="answers"><div class="wrap split"><div><small>FAQs</small><h2>Common questions</h2></div><div>{questions}</div></div></section>
 {closing}''')
-page('/services/','Our Services in Bangalore','Explore all 13 debt recovery, receivables management, tracing and negotiation services offered by Skilled Associates in Bangalore.',intro('Skilled Associates','Our Services','Explore recovery services for your bank’s retail and commercial portfolios.')+'<div class="grid wrap">'+''.join(cards)+'</div>')
+page('/services/','Debt Collection Services for Banks in Bangalore','Explore all 13 debt recovery, receivables management, tracing and negotiation services offered by Skilled Associates in Bangalore.',intro('Skilled Associates','Our Services','Explore recovery services for your bank’s retail and commercial portfolios.')+'<div class="grid wrap">'+''.join(cards)+'</div>')
 guides=json.loads(Path('guides.json').read_text())
+service_titles = {
+    'commercial-b2b-debt-collection': 'B2B Debt Collection in Bangalore',
+    'legal-and-negotiation-support': 'Legal Support for Debt Recovery in Bangalore',
+    'debt-settlement-advice': 'Debt Settlement Advice for Banks',
+    'debt-negotiation-for-waivers': 'Debt Waiver Negotiation for Banks',
+    'tele-calling-for-recovery': 'Debt Recovery Calling Services in Bangalore',
+    'banking-receivables-management': 'Receivables Management for Banks',
+    'loan-recovery': 'Loan Recovery for Banks in Bangalore',
+}
 for slug,url,(title,i,desc,text) in zip(slugs,urls,services):
     heading,lead,example,items,q1,a1,q2,a2,related=guides[slug]
     checks=''.join(f'<li>{item}</li>' for item in items)
@@ -141,12 +185,13 @@ for slug,url,(title,i,desc,text) in zip(slugs,urls,services):
     <section class="wrap related"><div class="row"><h2>Related services</h2><a class="more" href="/services/">All services {arrow}</a></div>
     <div class="pair">{links}</div></section>
     {closing}</div>"""
-    page(url,title+' in Bangalore',desc+' Contact Skilled Associates in Bangalore.',body)
-page('/about/','About Us','Meet Skilled Associates, a debt collection and recovery business based in RT Nagar, Bangalore.',intro('Skilled Associates','About Us','Based in RT Nagar, Bangalore, we support banks with collections across retail and commercial loan portfolios.')+detail('We work on behalf of banks to reconcile accounts and follow up on missed payments by phone or in person. We document borrower proposals for the bank’s review. The bank makes all settlement and waiver decisions.')+finance_strip()+approach[approach.index('<section class="wrap process"'):])
-page('/faq/','Frequently Asked Questions','Find out how to prepare for a debt recovery enquiry, discuss unpaid invoices and understand waiver decisions.',intro('FAQs','Frequently Asked Questions','Common questions about recovery and settlement.')+'<section class="wrap detail">'+questions+contact+'</section>')
+    page(url, service_titles.get(slug, title+' in Bangalore'),
+         desc+' Skilled Associates supports bank recovery teams in Bangalore.', body)
+page('/about/','About Our Bangalore Debt Recovery Agency','Meet Skilled Associates, a debt collection and recovery business based in RT Nagar, Bangalore.',intro('Skilled Associates','About Us','Based in RT Nagar, Bangalore, we support banks with collections across retail and commercial loan portfolios.')+detail('We work on behalf of banks to reconcile accounts and follow up on missed payments by phone or in person. We document borrower proposals for the bank’s review. The bank makes all settlement and waiver decisions.')+finance_strip()+approach[approach.index('<section class="wrap process"'):])
+page('/faq/','Bank Debt Recovery FAQs','Find out how to prepare for a debt recovery enquiry, discuss unpaid invoices and understand waiver decisions.',intro('FAQs','Frequently Asked Questions','Common questions about recovery and settlement.')+'<section class="wrap detail">'+questions+contact+'</section>')
 options=''.join(f'<option>{escape(service[0])}</option>' for service in services)
 enquiry=f"""
-<img class="contact-photo wrap" src="/images/contact.webp" alt="">
+<img class="contact-photo wrap" src="/images/contact.webp" alt="Office telephone on a reception desk" width="744" height="488">
 <section class="wrap contact-grid">
 <form id="enquiry" method="post" action="/api/enquiry">
 <small>Bank enquiries</small><h1>Contact Us</h1>
