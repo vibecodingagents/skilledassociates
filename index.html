@@ -27,7 +27,373 @@
 <meta property="og:url" content="https://skilledassociates.com/">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
-<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/assets/finance-strip.css"><script defer src="/site.js"></script>
+<link rel="preload" as="image" href="/images/tower.webp" fetchpriority="high"><style>@font-face{font-family:DM;src:url(/assets/dm.woff2);font-display:swap}
+*{box-sizing:border-box}
+:root{--navy:#082955;--red:#ae101b;--line:#dce4ef}
+body{margin:0;font:16px DM,Arial,sans-serif;color:var(--navy)}
+.wrap{width:min(86%,1250px);margin:auto}
+a{color:inherit;text-decoration:none}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.bar,nav,.phone,.btn,.actions,.row,.more,small,button,.card span{display:flex;align-items:center}
+.bar{height:94px;gap:32px;font-weight:600}
+header{position:relative;z-index:2;background:white;box-shadow:0 1px 10px #1231}
+img{display:block;width:194px}
+nav{margin:auto;gap:clamp(20px,3vw,52px)}
+nav a{position:relative}
+nav .active:after{content:'';position:absolute;height:2px;background:var(--red);bottom:-10px;left:0;right:0}
+nav a:hover,.more:hover,.phone:hover,.card:hover>svg,h1 span{color:var(--red)}
+.phone,.more{display:inline-flex;gap:10px;font-weight:650;white-space:nowrap}
+.btn{display:inline-flex;background:#06366c;color:white;justify-content:center;gap:15px;font-weight:650;border-radius:7px;padding:0 25px;height:54px;transition:.22s}
+.red{background:var(--red);height:48px;padding:0 22px;gap:9px}
+.outline{background:#ffffff55;color:var(--navy);border:1px solid;gap:10px}
+.btn:hover{transform:translateY(-3px);box-shadow:0 7px 16px #1232}
+.hero,.banner{background:linear-gradient(90deg,#f8fbff 3%,#f5f9ffe8 29%,#f3f8ff00 67%),url(/images/tower.webp) center top/cover}
+.hero{padding:clamp(65px,6vw,108px) 0}
+small{gap:13px;color:var(--red);font-size:13px;text-transform:uppercase;font-weight:750;letter-spacing:2px}
+small:before{content:'';width:37px;height:2px;background:currentColor}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:500;letter-spacing:-.04em}
+h1{font-size:clamp(52px,5.65vw,86px);line-height:1.03;margin:23px 0}
+p{color:#40526a;line-height:1.65}
+.hero p,.banner p{font-size:clamp(17px,1.35vw,21px);width:min(47%,560px)}
+.actions{gap:17px;margin-top:33px}
+.listing,.grid,.detail{padding:60px 0 80px}
+.row{gap:12px;margin:10px 0 25px}
+h2{font-size:clamp(38px,3.6vw,56px)}
+.row .more{margin-left:auto;margin-right:18px}
+button{cursor:pointer;border:1px solid #c5d1df;background:white;color:inherit;border-radius:50%;width:44px;height:44px;justify-content:center;transition:.2s}
+button:hover{background:var(--navy);color:white}
+.bar button,.bar button svg+svg{display:none}
+.rail,.grid{display:grid;gap:23px;--size:calc((100% - 46px)/3)}
+.grid{grid-template-columns:repeat(3,1fr)}
+.rail{grid-auto-flow:column;grid-auto-columns:var(--size);overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 0 16px}
+.card{border:1px solid var(--line);border-radius:14px;padding:28px;scroll-snap-align:start;transition:.25s;background:linear-gradient(135deg,#f8fbff,white)}
+.card span{border-radius:50%;background:#e6effb;width:62px;height:62px;justify-content:center;display:inline-flex;color:#073c78}
+.card span svg{width:32px;height:32px;stroke-width:1.55}
+.card>svg{float:right;transition:.25s;width:24px;height:24px}
+.card:hover{transform:translateY(-5px);border-color:#9fb6d2;box-shadow:0 7px 12px #1231}
+.card:hover>svg{transform:translate(4px,-4px)}
+h3{margin:22px 0 10px;font-size:23px;letter-spacing:-.03em}
+.banner{padding:65px 0;background-position:center 27%}
+.banner h1{font-size:clamp(42px,4.6vw,72px);max-width:60%}
+.detail p{max-width:760px;font-size:18px;margin:16px 0 28px}
+.detail .more{margin-left:20px}
+.detail .phone{font-size:24px;margin:20px 0}
+details{padding:22px 0;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-size:20px;font-weight:600}
+details:last-of-type{margin-bottom:30px}
+footer{background:#082649;color:#fff;padding:45px 0;line-height:1.8}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:25px}
+footer h3{margin-top:0}
+footer a{display:block}
+footer a:hover{text-decoration:underline;color:white!important}
+@keyframes entrance{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero .wrap>*,.banner .wrap,.detail,.card{animation:entrance .65s backwards}
+.hero h1{animation-delay:.08s}
+.hero p{animation-delay:.16s}
+.actions{animation-delay:.24s}
+@media(max-width:1150px){
+.bar{gap:18px;font-size:15px}.wrap{width:90%}img{width:165px}.bar .phone{display:none}
+.hero,.banner{background-position:44% top}
+}
+@media(max-width:900px){
+.grid{grid-template-columns:repeat(2,1fr)}.rail{--size:calc((100% - 23px)/2)}
+.bar{height:80px}.bar .btn{margin-left:auto}.bar button{display:flex}
+nav{display:none;position:absolute;top:100%;left:0;width:100%;background:white;padding:28px 5%;box-shadow:0 12px 14px #1232}
+nav.open{display:grid;gap:26px;justify-items:start}
+.bar button[aria-expanded=true] svg:first-child{display:none}
+.bar button[aria-expanded=true] svg+svg{display:block}
+.hero p,.banner p{width:55%}
+.hero,.banner{background-position:32% top}
+}
+@media(max-width:680px){
+.bar{gap:10px;height:74px}img{width:min(38vw,150px)}.bar .btn{height:39px;font-size:14px;padding:0 12px;gap:4px}.bar svg{width:17px}
+.bar button{width:36px;height:36px;border:none}
+.hero,.banner{padding:43px 0 51vw;background:linear-gradient(#f6faff 0%,#f6faff 40%,transparent 75%) bottom/100% 76vw no-repeat,url(/images/tower.webp) right bottom/auto 48vw no-repeat,#f6faff}
+h1{font-size:10.35vw;margin:18px 0}
+.hero p,.banner p{width:100%;font-size:16px}
+small{font-size:11px}
+.actions{gap:10px;margin-top:24px}.btn{height:48px;padding:0 15px;gap:8px;font-size:14px}
+.listing,.grid,.detail{padding:38px 0}
+.grid{grid-template-columns:1fr}.rail{--size:100%}
+.row{gap:7px;margin-bottom:14px}.row h2{margin-right:auto}.row button{height:38px;width:38px}
+.listing{position:relative;padding-bottom:85px}.row .more{position:absolute;bottom:45px;left:0}
+.banner h1{max-width:none;font-size:10vw}.banner{padding-bottom:48vw}
+.detail .more{font-size:14px;margin-left:10px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+header{position:sticky;top:0}
+html{scroll-padding-top:100px}
+.hero p{max-width:505px}
+.audience,.answers{background:#f3f7fc}
+.split,.process,.closing .wrap{padding-block:clamp(46px,6vw,95px)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
+.split img{width:100%;height:100%;object-fit:cover;border-radius:15px}
+.split h2,.process h2{margin:12px 0 22px}
+.audience a{display:block;border-top:1px solid #cedbea;padding:17px 0}
+.audience strong{display:flex;align-items:center;justify-content:space-between;font-size:21px;margin-bottom:6px}
+.audience a:hover strong{color:var(--red)}
+.process ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);padding:0;counter-reset:step;margin:38px 0}
+.process li{counter-increment:step;padding-right:10%;position:relative}
+.process li:before{content:'0' counter(step);display:grid;place-items:center;width:50px;height:50px;color:white;background:var(--navy);border-radius:50%;font-weight:600}
+.process li:not(:last-child):after{content:'';position:absolute;inset:25px 0 auto 50px;height:1px;background:#bacde3}
+.answers .split{align-items:start;grid-template-columns:39% 1fr}
+.answers details:first-child{border-top:1px solid var(--line)}
+.answers p{margin-top:14px}
+.closing{background:#103969;color:white}
+.closing .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.closing p{color:#e1edff;margin-top:10px}
+@media(max-width:800px){
+.split,.answers .split,.process ol{grid-template-columns:1fr;gap:26px}
+.split img{height:auto;max-height:340px}
+.process li{padding:0 0 0 68px}
+.process li:before{position:absolute;left:0}
+.process li:not(:last-child):after{inset:50px auto -26px 25px;height:auto;width:1px}
+.process h3{margin-top:0}
+}
+@media(prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+.arrive,details[open] p{animation:entrance .6s backwards}
+}
+
+/* Service guides */
+.email{display:block;font-weight:600;overflow-wrap:anywhere}
+.email:hover{text-decoration:underline}
+.service .banner h1{font-size:clamp(42px,4.3vw,70px);text-wrap:balance}
+.service .banner small{flex-wrap:wrap}
+.service .banner a:hover{text-decoration:underline}
+.overview,.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.overview{grid-template-columns:1.8fr 1fr;gap:7%;align-items:start;padding-block:68px}
+.overview h2{font-size:clamp(36px,3vw,50px);margin:14px 0 22px}
+.overview article p{font-size:17px;margin-top:15px;line-height:1.75}
+.overview aside{border-radius:16px;border:1px solid #d5e1f0;background:linear-gradient(130deg,#edf4ff,#fafcff);padding:clamp(22px,2.4vw,38px)}
+.overview aside span svg{height:38px;width:38px;stroke-width:1.5}
+.overview aside h3{margin-top:14px;font-size:26px}
+.overview ul{padding:0;list-style:none;line-height:1.5}
+.overview li{position:relative;padding:9px 0 9px 28px}
+.overview li:before{position:absolute;left:0;content:'✓';color:#ac1421;font-weight:bold}
+.overview aside p{font-size:14px;border-top:1px solid #cedbea;padding-top:16px}
+.overview .btn{width:100%;margin:20px 0 14px}
+.overview .email{text-align:center;font-size:15px}
+.example{border-left:3px solid var(--red);background:#faf7f6;padding:24px 28px;margin-top:28px}
+.example svg{color:var(--red);margin-right:8px}
+.overview .example p{font-size:16px;margin-top:9px}
+.related{padding-block:55px}
+.related .more{margin-left:auto}
+@media(max-width:960px){
+.overview{grid-template-columns:1fr;gap:30px;padding-block:40px}
+.service .banner h1{max-width:64%}
+}
+@media(max-width:680px){
+.service .banner h1{max-width:100%;font-size:9vw}
+.service .banner small{font-size:10px;gap:7px}
+.pair{grid-template-columns:1fr}
+.related .row{flex-wrap:wrap;gap:12px}
+.related .more{position:static;margin:0}
+.overview article p{font-size:16px}
+}
+
+/* Layout C */
+.banner{background:white;padding:40px 0 0}
+.banner .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%}
+.banner img{width:100%;height:auto;aspect-ratio:744/488;object-fit:cover;border-radius:18px}
+.banner p,.banner h1,.service .banner h1{width:100%;max-width:none}
+.banner h1{font-size:clamp(38px,4.3vw,70px)}
+.overview{grid-template-columns:1fr 1.8fr}
+.overview aside{order:-1;background:#082955;color:white}
+.overview aside p,.overview aside li:before{color:white}
+.overview aside p{border-color:#516789}
+@media(max-width:960px){
+.overview,.banner .wrap{grid-template-columns:1fr;gap:25px}
+.overview aside{order:0}
+.banner img{max-height:390px}
+}
+@media(max-width:680px){
+.banner{padding-top:28px}
+.banner img{max-height:none}
+}
+
+.contact-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:7%;padding-block:56px;align-items:start}
+.contact-grid h1{font-size:clamp(44px,5vw,68px);margin:14px 0}
+.contact-grid aside{background:#f1f6fc;border-radius:16px;overflow:hidden;min-width:0}
+.contact-photo{height:clamp(170px,23vw,310px);object-fit:cover;object-position:center 53%;margin-top:clamp(18px,3vw,38px);border-radius:16px}
+.contact-grid aside div{padding:clamp(22px,3vw,42px)}
+.contact-grid h2{font-size:36px}
+.contact-grid .phone,.contact-grid .more{margin-top:20px}
+.contact-grid .email{margin-top:10px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.fields>*,.contact-grid form{min-width:0}
+.contact-grid label{display:block;margin-top:18px;font-weight:600}
+.contact-grid :is(input,select,textarea){width:100%;background:white;color:inherit;font:400 16px DM,Arial,sans-serif;border:1px solid #aabbd0;border-radius:7px;padding:12px;margin-top:6px}
+.contact-grid textarea{resize:vertical}
+.contact-grid :focus-visible{outline:3px solid #3474bf;outline-offset:2px}
+.notice{margin:12px 0;font-size:14px}
+.contact-grid button{width:auto;font:600 16px DM,Arial,sans-serif}
+.contact-grid button:disabled{opacity:.65;cursor:wait}
+#status:not(:empty){padding:14px;margin-top:12px;background:#eef5ff;border-radius:8px}
+#status a{text-decoration:underline}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr;gap:30px;padding-block:32px}}
+@media(max-width:580px){.fields{grid-template-columns:1fr}}
+
+footer .policies{margin-top:32px;padding-top:24px;border-top:1px solid #ffffff40;gap:12px 24px;font-size:15px}
+.policy-heading{background:#f2f6fc;padding:clamp(36px,5vw,70px) 0}
+.policy-heading h1{font-size:clamp(40px,5vw,72px)}
+.policy-heading p{max-width:730px;font-size:18px}
+.policy-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);gap:7%;align-items:start;padding-block:56px}
+.policy-layout h2{font-size:32px;margin-bottom:12px;letter-spacing:-.025em}
+.policy-layout section+section{margin-top:32px}
+.policy-layout p{line-height:1.8;overflow-wrap:anywhere}
+.policy-layout p a,.notice a{text-decoration:underline;color:var(--navy)}
+.policy-layout aside{background:#f2f6fc;padding:28px;border-radius:16px}
+.policy-layout aside .email{margin:12px 0 20px}
+@media(max-width:900px){
+.policy-layout{grid-template-columns:100%;gap:32px;padding-block:34px}
+.policy-layout aside{padding:20px}
+footer .policies a:first-child{width:100%}
+}
+.policy-cards .card{display:flex;flex-direction:column;align-items:start}
+.policy-cards h2{font:700 23px DM,Arial,sans-serif;letter-spacing:-.03em;margin:22px 0 10px}
+.policy-cards .more{margin-top:auto;padding-top:20px;color:var(--red)}
+.policy-heading small{flex-wrap:wrap}
+.policy-heading a:hover{text-decoration:underline}
+</style><style>/* All styles scoped to the financial logo strip. */
+.finance-strip {
+  --strip-bg: #f7f6f2;
+  --card-width: 202px;
+  --card-height: 102px;
+  --gap: 24px;
+  --duration: 30s;
+  box-sizing: border-box;
+  background: var(--strip-bg);
+  color: #626262;
+
+  padding: 30px 0 36px;
+}
+.finance-strip *, .finance-strip *::before, .finance-strip *::after { box-sizing: border-box; }
+.finance-strip__heading {
+  margin: 0; font-family: DM, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+  text-align: center;
+}
+.finance-strip__viewport {
+  max-width: min(1560px, 100%);
+  margin-inline: auto;
+  overflow: hidden;
+  position: relative;
+}
+.finance-strip__track {
+  display: flex;
+  width: max-content;
+  animation: finance-scroll var(--duration) linear infinite;
+}
+.finance-strip__group {
+  list-style: none;
+  display: flex;
+  flex: none;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0 var(--gap) 0 0;
+}
+.finance-strip__card {
+  width: var(--card-width);
+  height: var(--card-height);
+  flex: none;
+  border: 1px solid #e7e6e3;
+  border-radius: 16px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 14px;
+  box-shadow: 0 1px 2px #00000003;
+}
+.finance-strip__card img {
+  width: 100%;
+  height: 39px;
+  display: block;
+  object-fit: contain;
+}
+.finance-strip__card span {
+  font-size: 12px;
+  line-height: 1.3;
+  color: #707070;
+  text-align: center;
+  white-space: nowrap;
+}
+.finance-strip__title {
+  position: relative;
+  max-width: 1300px;
+  margin: 0 auto 18px;
+  padding: 0 58px;
+  display: grid;
+  place-items: center;
+  min-height: 34px;
+}
+.finance-strip__toggle {
+  appearance: none;
+  position: absolute;
+  right: 14px;
+  margin: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #dcdad3;
+  color: #525966;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.finance-strip__toggle::before {
+  box-sizing: content-box;
+  content: "";
+  width: 4px;
+  height: 11px;
+  border-inline: 3px solid;
+}
+.finance-strip__toggle:checked::before {
+  width: 0;
+  height: 0;
+  border: 6px solid transparent;
+  border-right: none;
+  border-left: 10px solid;
+  margin-left: 3px;
+}
+.finance-strip__toggle:focus-visible { outline: 3px solid var(--navy); }
+.finance-strip__viewport {
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+.finance-strip:has(.finance-strip__toggle:checked) .finance-strip__track {
+  animation-play-state: paused;
+}
+@media (hover: hover) {
+  .finance-strip__viewport:hover .finance-strip__track { animation-play-state: paused; }
+}
+@keyframes finance-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (max-width: 600px) {
+  .finance-strip { --card-width: 166px; --card-height: 92px; padding-block: 23px 27px; }
+  .finance-strip__heading { font-size: 11px; text-wrap: balance; }
+  .finance-strip__card img { height: 34px; }
+  .finance-strip__card span { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .finance-strip__track { animation: none; width: 100%; }
+  .finance-strip__viewport { mask-image: none; }
+  .finance-strip__group { width: 100%; padding: 0 12px; flex-wrap: wrap; justify-content: center; }
+  .finance-strip__group[aria-hidden], .finance-strip__toggle { display: none; }
+}
+/* Balance the taller Bajaj mark while keeping the captions aligned. */
+.finance-strip__card img[src$="/bajaj-finance.png"] { transform: scale(1.2); }
+</style><script defer src="/site.js"></script>
 <script type="application/ld+json">{"email": "info@skilledassociates.com", "@context": "https://schema.org", "@type": "LocalBusiness", "name": "Skilled Associates", "url": "https://skilledassociates.com/", "telephone": "+918660690253", "logo": "https://skilledassociates.com/images/logo.png", "address": {"@type": "PostalAddress", "streetAddress": "19/3-4, YES Complex, Opp. Navodaya School, Dinnur Main Road, RT Nagar Post,", "addressLocality": "Bangalore", "addressRegion": "KA", "addressCountry": "IN", "postalCode": "560032"}}</script></head>
 <body><header><div class="wrap bar"><a href="/"><img src="/images/logo.png" alt="Skilled Associates" width="3330" height="1254" style="height:auto"></a><nav id="nav"><a href="/" class="active">Home</a><a href="/services/" class="">Services</a><a href="/about/" class="">About Us</a><a href="/faq/" class="">FAQs</a></nav><a class="phone" href="tel:+918660690253"><svg aria-hidden="true"><use href="/assets/icons.svg#phone"/></svg> +91 86606 90253</a><a class="btn red" href="/contact/">Contact Us <svg aria-hidden="true"><use href="/assets/icons.svg#arrow-up-right"/></svg></a>
 <button aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg><svg aria-hidden="true"><use href="/assets/icons.svg#x"/></svg></button></div></header>

@@ -45,7 +45,15 @@ def finance_strip():
 
 def page(path,title,desc,body):
     pages.append(path)
-    strip_style = '<link rel="stylesheet" href="/assets/finance-strip.css">' if 'class="finance-strip"' in body else ''
+    stylesheets = ['/style.css']
+    if 'class="finance-strip"' in body:
+        stylesheets.append('/assets/finance-strip.css')
+    if path == '/':
+        # Discover the CSS background before rendering and avoid two blocking requests.
+        styles = '<link rel="preload" as="image" href="/images/tower.webp" fetchpriority="high">'
+        styles += ''.join(f'<style>{Path("." + url).read_text()}</style>' for url in stylesheets)
+    else:
+        styles = ''.join(f'<link rel="stylesheet" href="{url}">' for url in stylesheets)
     folder=Path('.'+path)
     folder.mkdir(parents=True,exist_ok=True)
     links=''.join(f'<a href="{u}" class="{"active" if path==u or u=="/services/" and path in urls else ""}">{n}</a>' for u,n in nav.items())
@@ -81,7 +89,7 @@ def page(path,title,desc,body):
 <meta property="og:url" content="{base+path}">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
-<link rel="stylesheet" href="/style.css">{strip_style}<script defer src="/site.js"></script>
+{styles}<script defer src="/site.js"></script>
 <script type="application/ld+json">{json.dumps(schema)}</script></head>
 <body><header><div class="wrap bar">{logo}<nav id="nav">{links}</nav>{phone}{contact}
 <button aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav">{icon('menu')}{icon('x')}</button></div></header>
