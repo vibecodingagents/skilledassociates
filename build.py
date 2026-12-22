@@ -63,6 +63,7 @@ def page(path,title,desc,body):
     (folder/'index.html').write_text(f'''<!doctype html>
 <html lang="en-IN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="/assets/dm.woff2" as="font" type="font/woff2" crossorigin="anonymous">
 <script async src="https://www.googletagmanager.com/gtag/js?id={ga_id}"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
