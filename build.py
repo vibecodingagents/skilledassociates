@@ -206,3 +206,29 @@ for slug, policy in policies.items():
 
 Path('sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{base+p}</loc></url>\n' for p in pages)+'</urlset>')
 Path('robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n')
+
+def write_llms():
+    lines = [
+        f"# {business['name']}", "",
+        "> Skilled Associates provides debt collection and recovery services for banks in Bangalore, India.", "",
+        "Skilled Associates works on behalf of banks. Only the bank can approve a settlement, waiver or revised repayment schedule.", "",
+        f"Office: {address.replace('<br>', ' ')}",
+        f"Phone: {business['telephone']}",
+        f"Email: {business['email']}", "",
+        "## Company and enquiries", "",
+        f"- [Home]({base}/): Overview of recovery services and the collection process.",
+        f"- [About us]({base}/about/): How Skilled Associates supports bank recovery teams.",
+        f"- [FAQs]({base}/faq/): Common questions about recovery and settlement.",
+        f"- [Contact us]({base}/contact/): Bank enquiry form and office directions. Do not submit borrower details or account numbers.",
+        "", "## Services", "",
+        f"- [Service directory]({base}/services/): Browse all recovery services.",
+    ]
+    for url, (title, _, description, _) in zip(urls, services):
+        lines.append(f"- [{title}]({base}{url}): {description}")
+    lines.extend(["", "## Legal and compliance", "",
+                  f"- [Legal and compliance]({base}/legal-compliance/): Directory of policies currently marked as drafts for review."])
+    for slug, policy in policies.items():
+        lines.append(f"- [{policy['title']}]({base}/{slug}/): {policy['intro']}")
+    Path('llms.txt').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+
+write_llms()
